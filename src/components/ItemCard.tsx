@@ -1,17 +1,27 @@
 import { Link } from "react-router-dom";
 import type { Item } from "../types/item";
+import { useUiStore } from "../store/useUiStore";
 
 type ItemCardProps = {
     item: Item;
 };
 
 function ItemCard({ item }: ItemCardProps) {
+    const theme = useUiStore((state) => state.theme);
+    const cardClass =
+        theme === "dark"
+            ? "rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-sm"
+            : "rounded-3xl border border-slate-200 bg-white p-5 shadow-sm";
+    const titleClass = theme === "dark" ? "text-slate-100" : "text-slate-900";
+    const mutedClass = theme === "dark" ? "text-slate-400" : "text-slate-500";
+    const noteClass = theme === "dark" ? "text-slate-300" : "text-slate-600";
+
     return (
-        <article className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <article className={cardClass}>
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <h3 className="text-xl font-bold text-slate-900">{item.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <h3 className={`text-xl font-bold ${titleClass}`}>{item.title}</h3>
+                    <p className={`mt-1 text-sm ${mutedClass}`}>
                         {item.creator} • {item.year}
                     </p>
                 </div>
@@ -30,7 +40,7 @@ function ItemCard({ item }: ItemCardProps) {
                 </span>
             </div>
 
-            {item.note && <p className="mt-4 text-sm text-slate-600">{item.note}</p>}
+            {item.note && <p className={`mt-4 text-sm ${noteClass}`}>{item.note}</p>}
 
             <Link
                 to={`/items/${item.id}`}
