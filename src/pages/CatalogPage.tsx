@@ -3,8 +3,12 @@ import { useSearchParams } from "react-router-dom";
 import { getItems } from "../api/items";
 import ItemCard from "../components/ItemCard";
 import SearchBox from "../components/SearchBox";
+import { useUiStore } from "../store/useUiStore";
 
 function CatalogPage() {
+    const theme = useUiStore((state) => state.theme);
+    const descriptionClass =
+        theme === "dark" ? "text-slate-300" : "text-slate-600";
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";
 
@@ -43,7 +47,7 @@ function CatalogPage() {
         <section>
             <div className="mb-6">
                 <h2 className="text-3xl font-bold">Catalog</h2>
-                <p className="mt-2 text-slate-600">
+                <p className={`mt-2 ${descriptionClass}`}>
                     Browse your anime shelf and open any item for details.
                 </p>
             </div>

@@ -4,10 +4,14 @@ import { getItems } from "../api/items";
 import ItemCard from "../components/ItemCard";
 import SearchBox from "../components/SearchBox";
 import type { ItemStatus } from "../types/item";
+import { useUiStore } from "../store/useUiStore";
 
 const validStatuses: ItemStatus[] = ["want", "active", "done", "dropped"];
 
 function StatusPage() {
+    const theme = useUiStore((state) => state.theme);
+    const descriptionClass =
+        theme === "dark" ? "text-slate-300" : "text-slate-600";
     const { status } = useParams();
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";
@@ -71,7 +75,7 @@ function StatusPage() {
                     Filtered list
                 </p>
                 <h2 className="mt-1 text-3xl font-bold capitalize">{status}</h2>
-                <p className="mt-2 text-slate-600">
+                <p className={`mt-2 ${descriptionClass}`}>
                     Showing items marked as {status}.
                 </p>
             </div>
