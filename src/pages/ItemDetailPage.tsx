@@ -1,3 +1,4 @@
+import type React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { getItem, updateItem } from "../api/items";
@@ -33,6 +34,23 @@ function ItemDetailPage() {
             queryClient.invalidateQueries({ queryKey: ["items"] });
         },
     });
+
+    const noteMutation = useMutation({
+        mutationFn: (note: string | null) => updateItem(itemId, { note }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["items"] });
+        },
+    });
+
+    function handleNoteSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const formData = new FormData(event.currentTarget);
+        const noteValue = formData.get("note");
+        const noteText = typeof noteValue === "string" ? noteValue.trim() : "";
+
+        noteMutation.mutate(noteText === "" ? null : noteText);
+    }
 
     function handleRatingChange(value: string) {
         const nextRating = value === "none" ? null : Number(value);
@@ -167,14 +185,40 @@ function ItemDetailPage() {
                     </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-                    <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                <form
+                    onSubmit={handleNoteSubmit}
+                    className="mt-6 rounded-2xl bg-slate-50 p-5"
+                >
+                    <label
+                        htmlFor="note"
+                        className="text-sm font-semibold uppercase tracking-wide text-slate-500"
+                    >
                         Note
-                    </h3>
-                    <p className="mt-2 text-slate-700">
-                        {item.note ?? "No note added yet."}
-                    </p>
-                </div>
+                    </label>
+
+                    <textarea
+                        id="note"
+                        name="note"
+                        defaultValue={item.note ?? ""}
+                        rows={4}
+                        className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
+                        placeholder="Add a personal note..."
+                    />
+
+                    <button
+                        type="submit"
+                        disabled={noteMutation.isPending}
+                        className="mt-3 rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-400"
+                    >
+                        {noteMutation.isPending ? "Saving note..." : "Save note"}
+                    </button>
+
+                    {noteMutation.isError && (
+                        <p className="mt-2 text-sm text-red-600">
+                            Could not save note. Please try again.
+                        </p>
+                    )}
+                </form>
 
                 <div className="mt-6 rounded-2xl bg-slate-50 p-5">
                     <label
