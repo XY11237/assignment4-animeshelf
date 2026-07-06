@@ -3,13 +3,54 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { getItem, updateItem } from "../api/items";
 import type { ItemStatus } from "../types/item";
+import { useUiStore } from "../store/useUiStore";
 
 const statusOptions: ItemStatus[] = ["want", "active", "done", "dropped"];
 
 function ItemDetailPage() {
+    const theme = useUiStore((state) => state.theme);
     const { id } = useParams();
     const itemId = Number(id);
     const queryClient = useQueryClient();
+
+    const panelClass =
+        theme === "dark"
+            ? "rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-sm"
+            : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm";
+
+    const mutedClass = theme === "dark" ? "text-slate-300" : "text-slate-600";
+
+    const smallMutedClass = theme === "dark" ? "text-slate-400" : "text-slate-500";
+
+    const formPanelClass =
+        theme === "dark"
+            ? "mt-6 rounded-2xl bg-slate-800 p-5"
+            : "mt-6 rounded-2xl bg-slate-50 p-5";
+
+    const inputClass =
+        theme === "dark"
+            ? "mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100"
+            : "mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900";
+
+    const innerCardClass =
+        theme === "dark"
+            ? "rounded-2xl bg-slate-800 p-5"
+            : "rounded-2xl bg-slate-50 p-5";
+
+    const selectClass =
+        theme === "dark"
+            ? "mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100"
+            : "mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900";
+
+    const backLinkClass =
+        theme === "dark"
+            ? "mb-6 inline-block text-sm font-semibold text-slate-300 hover:text-white"
+            : "mb-6 inline-block text-sm font-semibold text-slate-600 hover:text-slate-900";
+
+    const actionButtonClass =
+        theme === "dark"
+            ? "mt-3 rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-slate-500"
+            : "mt-3 rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-400";
 
     const {
         data: item,
@@ -111,19 +152,19 @@ function ItemDetailPage() {
         <section>
             <Link
                 to="/"
-                className="mb-6 inline-block text-sm font-semibold text-slate-600 hover:text-slate-900"
+                className={backLinkClass}
             >
                 ← Back to catalog
             </Link>
 
-            <article className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <article className={panelClass}>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                        <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                        <p className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             {item.genre}
                         </p>
                         <h2 className="mt-2 text-4xl font-bold">{item.title}</h2>
-                        <p className="mt-2 text-slate-600">
+                        <p className={`mt-2 ${mutedClass}`}>
                             {item.creator} • {item.year}
                         </p>
                     </div>
@@ -135,19 +176,18 @@ function ItemDetailPage() {
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                     <div className="rounded-2xl bg-slate-50 p-5">
-                        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                        <h3 className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Rating
                         </h3>
-                        <p className="mt-2 text-2xl font-bold">
+                        <p className={innerCardClass}>
                             {item.rating ? `${item.rating}/5` : "Not rated"}
                         </p>
                     </div>
 
-                    <div className="rounded-2xl bg-slate-50 p-5">
+                    <div className={innerCardClass}>
                         <label
                             htmlFor="rating"
-                            className="text-sm font-semibold uppercase tracking-wide text-slate-500"
-                        >
+                            className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Change rating
                         </label>
 
@@ -156,7 +196,7 @@ function ItemDetailPage() {
                             value={item.rating ?? "none"}
                             onChange={(event) => handleRatingChange(event.target.value)}
                             disabled={ratingMutation.isPending}
-                            className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
+                            className={selectClass}
                         >
                             <option value="none">Not rated</option>
                             <option value="1">1 / 5</option>
@@ -167,7 +207,7 @@ function ItemDetailPage() {
                         </select>
 
                         {ratingMutation.isPending && (
-                            <p className="mt-2 text-sm text-slate-500">Saving rating...</p>
+                            <p className={`mt-2 text-sm ${smallMutedClass}`}>Saving rating...</p>
                         )}
 
                         {ratingMutation.isError && (
@@ -177,8 +217,8 @@ function ItemDetailPage() {
                         )}
                     </div>
 
-                    <div className="rounded-2xl bg-slate-50 p-5">
-                        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                    <div className={innerCardClass}>
+                        <h3 className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Current status
                         </h3>
                         <p className="mt-2 text-2xl font-bold capitalize">{item.status}</p>
@@ -187,11 +227,11 @@ function ItemDetailPage() {
 
                 <form
                     onSubmit={handleNoteSubmit}
-                    className="mt-6 rounded-2xl bg-slate-50 p-5"
+                    className={formPanelClass}
                 >
                     <label
                         htmlFor="note"
-                        className="text-sm font-semibold uppercase tracking-wide text-slate-500"
+                        className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}
                     >
                         Note
                     </label>
@@ -201,14 +241,13 @@ function ItemDetailPage() {
                         name="note"
                         defaultValue={item.note ?? ""}
                         rows={4}
-                        className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
-                        placeholder="Add a personal note..."
+                        className={inputClass}
                     />
 
                     <button
                         type="submit"
                         disabled={noteMutation.isPending}
-                        className="mt-3 rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-400"
+                        className={actionButtonClass}
                     >
                         {noteMutation.isPending ? "Saving note..." : "Save note"}
                     </button>
@@ -220,10 +259,10 @@ function ItemDetailPage() {
                     )}
                 </form>
 
-                <div className="mt-6 rounded-2xl bg-slate-50 p-5">
+                <div className={`mt-6 ${innerCardClass}`}>
                     <label
                         htmlFor="status"
-                        className="text-sm font-semibold uppercase tracking-wide text-slate-500"
+                        className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}
                     >
                         Change status
                     </label>
@@ -235,8 +274,8 @@ function ItemDetailPage() {
                             handleStatusChange(event.target.value as ItemStatus)
                         }
                         disabled={statusMutation.isPending}
-                        className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
-                    >
+                        className={selectClass}
+                        >
                         {statusOptions.map((status) => (
                             <option key={status} value={status}>
                                 {status}
@@ -245,7 +284,7 @@ function ItemDetailPage() {
                     </select>
 
                     {statusMutation.isPending && (
-                        <p className="mt-2 text-sm text-slate-500">Saving status...</p>
+                        <p className={`mt-2 text-sm ${smallMutedClass}`}>Saving status...</p>
                     )}
 
                     {statusMutation.isError && (
