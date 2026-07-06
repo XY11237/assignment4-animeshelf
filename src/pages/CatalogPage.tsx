@@ -1,10 +1,51 @@
+import { useQuery } from "@tanstack/react-query";
+import { getItems } from "../api/items";
+import ItemCard from "../components/ItemCard";
+
 function CatalogPage() {
+    const {
+        data: items,
+        isLoading,
+        isError,
+    } = useQuery({
+        queryKey: ["items"],
+        queryFn: getItems,
+    });
+
+    if (isLoading) {
+        return <p className="text-slate-600">Loading catalog...</p>;
+    }
+
+    if (isError) {
+        return (
+            <p className="rounded-2xl bg-red-50 p-4 text-red-700">
+                Could not load the catalog. Make sure json-server is running.
+            </p>
+        );
+    }
+
+    const safeItems = items ?? [];
+
     return (
         <section>
-            <h2 className="text-3xl font-bold">Catalog</h2>
-            <p className="mt-2 text-slate-600">
-                This page will show the full anime catalog.
-            </p>
+            <div className="mb-6">
+                <h2 className="text-3xl font-bold">Catalog</h2>
+                <p className="mt-2 text-slate-600">
+                    Browse your anime shelf and open any item for details.
+                </p>
+            </div>
+
+            {safeItems.length === 0 ? (
+                <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
+                    No items found.
+                </p>
+            ) : (
+                <div className="grid gap-5 md:grid-cols-2">
+                    {safeItems.map((item) => (
+                        <ItemCard key={item.id} item={item} />
+                    ))}
+                </div>
+            )}
         </section>
     );
 }
