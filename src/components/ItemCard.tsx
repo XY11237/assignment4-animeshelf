@@ -12,9 +12,15 @@ function ItemCard({ item }: ItemCardProps) {
         theme === "dark"
             ? "rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-sm"
             : "rounded-3xl border border-slate-200 bg-white p-5 shadow-sm";
+
     const titleClass = theme === "dark" ? "text-slate-100" : "text-slate-900";
     const mutedClass = theme === "dark" ? "text-slate-400" : "text-slate-500";
     const noteClass = theme === "dark" ? "text-slate-300" : "text-slate-600";
+
+    const linkClass =
+        theme === "dark"
+            ? "mt-5 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-slate-200"
+            : "mt-5 inline-block rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700";
 
     return (
         <article className={cardClass}>
@@ -44,7 +50,7 @@ function ItemCard({ item }: ItemCardProps) {
 
             <Link
                 to={`/items/${item.id}`}
-                className="mt-5 inline-block rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+                className={linkClass}
             >
                 View details
             </Link>
