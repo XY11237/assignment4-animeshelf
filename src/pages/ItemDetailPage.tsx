@@ -27,6 +27,18 @@ function ItemDetailPage() {
         },
     });
 
+    const ratingMutation = useMutation({
+        mutationFn: (rating: number | null) => updateItem(itemId, { rating }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["items"] });
+        },
+    });
+
+    function handleRatingChange(value: string) {
+        const nextRating = value === "none" ? null : Number(value);
+        ratingMutation.mutate(nextRating);
+    }
+
     function handleStatusChange(status: ItemStatus) {
         statusMutation.mutate(status);
     }
@@ -111,6 +123,40 @@ function ItemDetailPage() {
                         <p className="mt-2 text-2xl font-bold">
                             {item.rating ? `${item.rating}/5` : "Not rated"}
                         </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-slate-50 p-5">
+                        <label
+                            htmlFor="rating"
+                            className="text-sm font-semibold uppercase tracking-wide text-slate-500"
+                        >
+                            Change rating
+                        </label>
+
+                        <select
+                            id="rating"
+                            value={item.rating ?? "none"}
+                            onChange={(event) => handleRatingChange(event.target.value)}
+                            disabled={ratingMutation.isPending}
+                            className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
+                        >
+                            <option value="none">Not rated</option>
+                            <option value="1">1 / 5</option>
+                            <option value="2">2 / 5</option>
+                            <option value="3">3 / 5</option>
+                            <option value="4">4 / 5</option>
+                            <option value="5">5 / 5</option>
+                        </select>
+
+                        {ratingMutation.isPending && (
+                            <p className="mt-2 text-sm text-slate-500">Saving rating...</p>
+                        )}
+
+                        {ratingMutation.isError && (
+                            <p className="mt-2 text-sm text-red-600">
+                                Could not save rating. Please try again.
+                            </p>
+                        )}
                     </div>
 
                     <div className="rounded-2xl bg-slate-50 p-5">
