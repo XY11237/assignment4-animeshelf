@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getItems } from "../api/items";
 import ItemCard from "../components/ItemCard";
+import SearchBox from "../components/SearchBox";
 import type { ItemStatus } from "../types/item";
 
 const validStatuses: ItemStatus[] = ["want", "active", "done", "dropped"];
 
 function StatusPage() {
     const { status } = useParams();
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("q") ?? "";
 
     const isValidStatus = validStatuses.includes(status as ItemStatus);
 
@@ -50,7 +53,16 @@ function StatusPage() {
     }
 
     const safeItems = items ?? [];
-    const filteredItems = safeItems.filter((item) => item.status === status);
+    const normalizedQuery = query.trim().toLowerCase();
+
+    const filteredItems = safeItems.filter((item) => {
+        const matchesStatus = item.status === status;
+        const matchesSearch =
+            normalizedQuery === "" ||
+            item.title.toLowerCase().includes(normalizedQuery);
+
+        return matchesStatus && matchesSearch;
+    });
 
     return (
         <section>
@@ -64,9 +76,11 @@ function StatusPage() {
                 </p>
             </div>
 
+            <SearchBox />
+
             {filteredItems.length === 0 ? (
                 <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
-                    No items found for this status.
+                    No items found for this search.
                 </p>
             ) : (
                 <div className="grid gap-5 md:grid-cols-2">

@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 import { getItems } from "../api/items";
 import ItemCard from "../components/ItemCard";
+import SearchBox from "../components/SearchBox";
 
 function CatalogPage() {
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("q") ?? "";
+
     const {
         data: items,
         isLoading,
@@ -25,6 +30,14 @@ function CatalogPage() {
     }
 
     const safeItems = items ?? [];
+    const normalizedQuery = query.trim().toLowerCase();
+
+    const filteredItems =
+        normalizedQuery === ""
+            ? safeItems
+            : safeItems.filter((item) =>
+                item.title.toLowerCase().includes(normalizedQuery)
+            );
 
     return (
         <section>
@@ -35,13 +48,15 @@ function CatalogPage() {
                 </p>
             </div>
 
-            {safeItems.length === 0 ? (
+            <SearchBox />
+
+            {filteredItems.length === 0 ? (
                 <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
                     No items found.
                 </p>
             ) : (
                 <div className="grid gap-5 md:grid-cols-2">
-                    {safeItems.map((item) => (
+                    {filteredItems.map((item) => (
                         <ItemCard key={item.id} item={item} />
                     ))}
                 </div>
