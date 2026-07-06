@@ -1,18 +1,40 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useUiStore } from "../store/useUiStore";
 
 function Layout() {
+    const theme = useUiStore((state) => state.theme);
+    const density = useUiStore((state) => state.density);
+    const toggleTheme = useUiStore((state) => state.toggleTheme);
+    const setDensity = useUiStore((state) => state.setDensity);
     const linkClass = ({ isActive }: { isActive: boolean }) =>
         isActive
             ? "rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
             : "rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100";
 
+    const pageClass =
+        theme === "dark"
+            ? "min-h-screen bg-slate-950 text-slate-100"
+            : "min-h-screen bg-slate-50 text-slate-900";
+
+    const headerClass =
+        theme === "dark"
+            ? "border-b border-slate-800 bg-slate-900"
+            : "border-b border-slate-200 bg-white";
+
+    const descriptionClass = theme === "dark" ? "text-slate-400" : "text-slate-500";
+
+    const mainClass =
+        density === "compact"
+            ? "mx-auto max-w-6xl px-4 py-4"
+            : "mx-auto max-w-6xl px-4 py-8";
+
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900">
-            <header className="border-b border-slate-200 bg-white">
+        <div className={pageClass}>
+            <header className={headerClass}>
                 <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-2xl font-bold">AnimeShelf</h1>
-                        <p className="text-sm text-slate-500">
+                        <p className={`text-sm ${descriptionClass}`}>
                             Track anime, movies, and shows you want to watch.
                         </p>
                     </div>
@@ -37,10 +59,29 @@ function Layout() {
                             About
                         </NavLink>
                     </nav>
+                    <div className="flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold"
+                        >
+                            {theme === "light" ? "Dark mode" : "Light mode"}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setDensity(density === "comfortable" ? "compact" : "comfortable")
+                            }
+                            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold"
+                        >
+                            {density === "comfortable" ? "Compact" : "Comfortable"}
+                        </button>
+                    </div>
                 </div>
             </header>
 
-            <main className="mx-auto max-w-6xl px-4 py-8">
+            <main className={mainClass}>
                 <Outlet />
             </main>
         </div>
