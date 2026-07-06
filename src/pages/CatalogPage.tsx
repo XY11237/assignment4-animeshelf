@@ -9,6 +9,12 @@ function CatalogPage() {
     const theme = useUiStore((state) => state.theme);
     const descriptionClass =
         theme === "dark" ? "text-slate-300" : "text-slate-600";
+
+    const emptyStateClass =
+        theme === "dark"
+            ? "rounded-2xl bg-slate-900 p-6 text-slate-300 shadow-sm"
+            : "rounded-2xl bg-white p-6 text-slate-600 shadow-sm";
+
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";
 
@@ -54,9 +60,13 @@ function CatalogPage() {
 
             <SearchBox />
 
-            {filteredItems.length === 0 ? (
-                <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
-                    No items found.
+            {safeItems.length === 0 ? (
+                <p className={emptyStateClass}>
+                    Your shelf is empty. Add items to db.json to start tracking them.
+                </p>
+            ) : filteredItems.length === 0 ? (
+                <p className={emptyStateClass}>
+                    No items match this search. Try a different title.
                 </p>
             ) : (
                 <div className="grid gap-5 md:grid-cols-2">
@@ -65,6 +75,7 @@ function CatalogPage() {
                     ))}
                 </div>
             )}
+            
         </section>
     );
 }
