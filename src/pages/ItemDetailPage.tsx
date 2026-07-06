@@ -1,12 +1,120 @@
-import { useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useParams } from "react-router-dom";
+import { getItem } from "../api/items";
 
 function ItemDetailPage() {
     const { id } = useParams();
+    const itemId = Number(id);
+
+    const {
+        data: item,
+        isLoading,
+        isError,
+    } = useQuery({
+        queryKey: ["items", itemId],
+        queryFn: () => getItem(itemId),
+        enabled: Number.isFinite(itemId),
+    });
+
+    if (!Number.isFinite(itemId)) {
+        return (
+            <section className="rounded-3xl bg-white p-8 shadow-sm">
+                <h2 className="text-3xl font-bold">Invalid item id</h2>
+                <p className="mt-2 text-slate-600">
+                    This item page does not have a valid numeric id.
+                </p>
+                <Link
+                    to="/"
+                    className="mt-6 inline-block rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white"
+                >
+                    Back to catalog
+                </Link>
+            </section>
+        );
+    }
+
+    if (isLoading) {
+        return <p className="text-slate-600">Loading item details...</p>;
+    }
+
+    if (isError) {
+        return (
+            <p className="rounded-2xl bg-red-50 p-4 text-red-700">
+                Could not load this item. Make sure json-server is running.
+            </p>
+        );
+    }
+
+    if (!item) {
+        return (
+            <section className="rounded-3xl bg-white p-8 shadow-sm">
+                <h2 className="text-3xl font-bold">Item not found</h2>
+                <p className="mt-2 text-slate-600">
+                    There is no item with this id in your shelf.
+                </p>
+                <Link
+                    to="/"
+                    className="mt-6 inline-block rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white"
+                >
+                    Back to catalog
+                </Link>
+            </section>
+        );
+    }
 
     return (
         <section>
-            <h2 className="text-3xl font-bold">Item Detail</h2>
-            <p className="mt-2 text-slate-600">Item id: {id}</p>
+            <Link
+                to="/"
+                className="mb-6 inline-block text-sm font-semibold text-slate-600 hover:text-slate-900"
+            >
+                ← Back to catalog
+            </Link>
+
+            <article className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                        <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                            {item.genre}
+                        </p>
+                        <h2 className="mt-2 text-4xl font-bold">{item.title}</h2>
+                        <p className="mt-2 text-slate-600">
+                            {item.creator} • {item.year}
+                        </p>
+                    </div>
+
+                    <span className="w-fit rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold uppercase text-slate-600">
+                        {item.status}
+                    </span>
+                </div>
+
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl bg-slate-50 p-5">
+                        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                            Rating
+                        </h3>
+                        <p className="mt-2 text-2xl font-bold">
+                            {item.rating ? `${item.rating}/5` : "Not rated"}
+                        </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-slate-50 p-5">
+                        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                            Current status
+                        </h3>
+                        <p className="mt-2 text-2xl font-bold capitalize">{item.status}</p>
+                    </div>
+                </div>
+
+                <div className="mt-6 rounded-2xl bg-slate-50 p-5">
+                    <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                        Note
+                    </h3>
+                    <p className="mt-2 text-slate-700">
+                        {item.note ?? "No note added yet."}
+                    </p>
+                </div>
+            </article>
         </section>
     );
 }
