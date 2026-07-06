@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Spirited Away",
+      "creator": "Hayao Miyazaki",
+      "year": 2001,
+      "genre": "Fantasy",
+      "status": "done",
+      "rating": 5,
+      "note": "Beautiful world and emotional story."
+    },
+    {
+      "id": 2,
+      "title": "Your Name",
+      "creator": "Makoto Shinkai",
+      "year": 2016,
+      "genre": "Romance",
+      "status": "done",
+      "rating": 5,
+      "note": "Great music and visuals."
+    },
+    {
+      "id": 3,
+      "title": "Demon Slayer",
+      "creator": "Koyoharu Gotouge",
+      "year": 2019,
+      "genre": "Action",
+      "status": "active",
+      "rating": 4,
+      "note": "Currently watching the later arcs."
+    },
+    {
+      "id": 4,
+      "title": "Jujutsu Kaisen",
+      "creator": "Gege Akutami",
+      "year": 2020,
+      "genre": "Action",
+      "status": "active",
+      "rating": 4,
+      "note": "Fast fights and strong characters."
+    },
+    {
+      "id": 5,
+      "title": "Attack on Titan",
+      "creator": "Hajime Isayama",
+      "year": 2013,
+      "genre": "Dark Fantasy",
+      "status": "done",
+      "rating": 5,
+      "note": "Intense story with many twists."
+    },
+    {
+      "id": 6,
+      "title": "Frieren: Beyond Journey's End",
+      "creator": "Kanehito Yamada",
+      "year": 2023,
+      "genre": "Fantasy",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 7,
+      "title": "Spy x Family",
+      "creator": "Tatsuya Endo",
+      "year": 2022,
+      "genre": "Comedy",
+      "status": "active",
+      "rating": 4,
+      "note": "Light and fun."
+    },
+    {
+      "id": 8,
+      "title": "One Piece",
+      "creator": "Eiichiro Oda",
+      "year": 1999,
+      "genre": "Adventure",
+      "status": "active",
+      "rating": null,
+      "note": "Long series, watching slowly."
+    },
+    {
+      "id": 9,
+      "title": "Death Note",
+      "creator": "Tsugumi Ohba",
+      "year": 2006,
+      "genre": "Thriller",
+      "status": "done",
+      "rating": 5,
+      "note": "Smart and suspenseful."
+    },
+    {
+      "id": 10,
+      "title": "Chainsaw Man",
+      "creator": "Tatsuki Fujimoto",
+      "year": 2022,
+      "genre": "Action",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 11,
+      "title": "Suzume",
+      "creator": "Makoto Shinkai",
+      "year": 2022,
+      "genre": "Fantasy",
+      "status": "want",
+      "rating": null,
+      "note": "Want to watch for the animation style."
+    },
+    {
+      "id": 12,
+      "title": "My Neighbor Totoro",
+      "creator": "Hayao Miyazaki",
+      "year": 1988,
+      "genre": "Fantasy",
+      "status": "done",
+      "rating": 4,
+      "note": "Comfort movie."
+    },
+    {
+      "id": 13,
+      "title": "Violet Evergarden",
+      "creator": "Kana Akatsuki",
+      "year": 2018,
+      "genre": "Drama",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 14,
+      "title": "Mob Psycho 100",
+      "creator": "ONE",
+      "year": 2016,
+      "genre": "Comedy",
+      "status": "active",
+      "rating": 4,
+      "note": "Creative animation and humor."
+    },
+    {
+      "id": 15,
+      "title": "A Silent Voice",
+      "creator": "Yoshitoki Oima",
+      "year": 2016,
+      "genre": "Drama",
+      "status": "done",
+      "rating": 5,
+      "note": "Emotional and meaningful."
+    },
+    {
+      "id": 16,
+      "title": "Tokyo Ghoul",
+      "creator": "Sui Ishida",
+      "year": 2014,
+      "genre": "Dark Fantasy",
+      "status": "dropped",
+      "rating": 2,
+      "note": "Dropped because I lost interest."
+    },
+    {
+      "id": 17,
+      "title": "Blue Lock",
+      "creator": "Muneyuki Kaneshiro",
+      "year": 2022,
+      "genre": "Sports",
+      "status": "want",
+      "rating": null,
+      "note": null
+    },
+    {
+      "id": 18,
+      "title": "Naruto",
+      "creator": "Masashi Kishimoto",
+      "year": 2002,
+      "genre": "Adventure",
+      "status": "dropped",
+      "rating": 3,
+      "note": "Too many episodes for now."
+    },
+    {
+      "id": 19,
+      "title": "Erased",
+      "creator": "Kei Sanbe",
+      "year": 2016,
+      "genre": "Thriller",
+      "status": "want",
+      "rating": null,
+      "note": "Interested in the mystery story."
+    },
+    {
+      "id": 20,
+      "title": "The Promised Neverland",
+      "creator": "Kaiu Shirai",
+      "year": 2019,
+      "genre": "Thriller",
+      "status": "dropped",
+      "rating": 3,
+      "note": "Dropped after the story changed direction."
+    }
+  ]
+}
