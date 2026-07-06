@@ -177,7 +177,7 @@ function ItemDetailPage() {
                     </span>
                 </div>
 
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="mt-8 grid gap-4 md:grid-cols-[0.7fr_1fr_0.7fr]">
                     <div className={innerCardClass}>
                         <h3 className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Rating
