@@ -6,11 +6,18 @@ function Layout() {
     const density = useUiStore((state) => state.density);
     const toggleTheme = useUiStore((state) => state.toggleTheme);
     const setDensity = useUiStore((state) => state.setDensity);
-    const linkClass = ({ isActive }: { isActive: boolean }) =>
-        isActive
+    const linkClass = ({ isActive }: { isActive: boolean }) => {
+        if (theme === "dark") {
+            return isActive
+                ? "rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950"
+                : "rounded-full px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white";
+        }
+
+        return isActive
             ? "rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
             : "rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100";
-
+    };
+    
     const pageClass =
         theme === "dark"
             ? "min-h-screen bg-slate-950 text-slate-100"
