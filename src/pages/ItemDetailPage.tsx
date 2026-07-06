@@ -42,6 +42,9 @@ function ItemDetailPage() {
             ? "mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100"
             : "mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900";
 
+    const valueTextClass =
+        theme === "dark" ? "mt-2 text-2xl font-bold text-slate-100" : "mt-2 text-2xl font-bold text-slate-900";
+
     const backLinkClass =
         theme === "dark"
             ? "mb-6 inline-block text-sm font-semibold text-slate-300 hover:text-white"
@@ -175,11 +178,11 @@ function ItemDetailPage() {
                 </div>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl bg-slate-50 p-5">
+                    <div className={innerCardClass}>
                         <h3 className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Rating
                         </h3>
-                        <p className={innerCardClass}>
+                        <p className={valueTextClass}>
                             {item.rating ? `${item.rating}/5` : "Not rated"}
                         </p>
                     </div>
@@ -221,7 +224,7 @@ function ItemDetailPage() {
                         <h3 className={`text-sm font-semibold uppercase tracking-wide ${smallMutedClass}`}>
                             Current status
                         </h3>
-                        <p className="mt-2 text-2xl font-bold capitalize">{item.status}</p>
+                        <p className={`${valueTextClass} capitalize`}>{item.status}</p>
                     </div>
                 </div>
 
@@ -275,7 +278,7 @@ function ItemDetailPage() {
                         }
                         disabled={statusMutation.isPending}
                         className={selectClass}
-                        >
+                    >
                         {statusOptions.map((status) => (
                             <option key={status} value={status}>
                                 {status}
