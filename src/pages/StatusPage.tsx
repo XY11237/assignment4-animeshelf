@@ -1,16 +1,82 @@
-import { useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useParams } from "react-router-dom";
+import { getItems } from "../api/items";
+import ItemCard from "../components/ItemCard";
+import type { ItemStatus } from "../types/item";
+
+const validStatuses: ItemStatus[] = ["want", "active", "done", "dropped"];
 
 function StatusPage() {
-  const { status } = useParams();
+    const { status } = useParams();
 
-  return (
-    <section>
-      <h2 className="text-3xl font-bold">Status: {status}</h2>
-      <p className="mt-2 text-slate-600">
-        This page will show items filtered by status.
-      </p>
-    </section>
-  );
+    const isValidStatus = validStatuses.includes(status as ItemStatus);
+
+    const {
+        data: items,
+        isLoading,
+        isError,
+    } = useQuery({
+        queryKey: ["items"],
+        queryFn: getItems,
+    });
+
+    if (!isValidStatus) {
+        return (
+            <section className="rounded-3xl bg-white p-8 shadow-sm">
+                <h2 className="text-3xl font-bold">Invalid status</h2>
+                <p className="mt-2 text-slate-600">
+                    Please choose one of the supported status filters.
+                </p>
+                <Link
+                    to="/"
+                    className="mt-6 inline-block rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white"
+                >
+                    Back to catalog
+                </Link>
+            </section>
+        );
+    }
+
+    if (isLoading) {
+        return <p className="text-slate-600">Loading {status} items...</p>;
+    }
+
+    if (isError) {
+        return (
+            <p className="rounded-2xl bg-red-50 p-4 text-red-700">
+                Could not load items. Make sure json-server is running.
+            </p>
+        );
+    }
+
+    const safeItems = items ?? [];
+    const filteredItems = safeItems.filter((item) => item.status === status);
+
+    return (
+        <section>
+            <div className="mb-6">
+                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                    Filtered list
+                </p>
+                <h2 className="mt-1 text-3xl font-bold capitalize">{status}</h2>
+                <p className="mt-2 text-slate-600">
+                    Showing items marked as {status}.
+                </p>
+            </div>
+
+            {filteredItems.length === 0 ? (
+                <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
+                    No items found for this status.
+                </p>
+            ) : (
+                <div className="grid gap-5 md:grid-cols-2">
+                    {filteredItems.map((item) => (
+                        <ItemCard key={item.id} item={item} />
+                    ))}
+                </div>
+            )}
+        </section>
+    );
 }
 
 export default StatusPage;
