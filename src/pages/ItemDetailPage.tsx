@@ -1,10 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { getItem } from "../api/items";
+import { getItem, updateItem } from "../api/items";
+import type { ItemStatus } from "../types/item";
+
+const statusOptions: ItemStatus[] = ["want", "active", "done", "dropped"];
 
 function ItemDetailPage() {
     const { id } = useParams();
     const itemId = Number(id);
+    const queryClient = useQueryClient();
 
     const {
         data: item,
@@ -15,6 +19,17 @@ function ItemDetailPage() {
         queryFn: () => getItem(itemId),
         enabled: Number.isFinite(itemId),
     });
+
+    const statusMutation = useMutation({
+        mutationFn: (status: ItemStatus) => updateItem(itemId, { status }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["items"] });
+        },
+    });
+
+    function handleStatusChange(status: ItemStatus) {
+        statusMutation.mutate(status);
+    }
 
     if (!Number.isFinite(itemId)) {
         return (
@@ -113,6 +128,41 @@ function ItemDetailPage() {
                     <p className="mt-2 text-slate-700">
                         {item.note ?? "No note added yet."}
                     </p>
+                </div>
+
+                <div className="mt-6 rounded-2xl bg-slate-50 p-5">
+                    <label
+                        htmlFor="status"
+                        className="text-sm font-semibold uppercase tracking-wide text-slate-500"
+                    >
+                        Change status
+                    </label>
+
+                    <select
+                        id="status"
+                        value={item.status}
+                        onChange={(event) =>
+                            handleStatusChange(event.target.value as ItemStatus)
+                        }
+                        disabled={statusMutation.isPending}
+                        className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900"
+                    >
+                        {statusOptions.map((status) => (
+                            <option key={status} value={status}>
+                                {status}
+                            </option>
+                        ))}
+                    </select>
+
+                    {statusMutation.isPending && (
+                        <p className="mt-2 text-sm text-slate-500">Saving status...</p>
+                    )}
+
+                    {statusMutation.isError && (
+                        <p className="mt-2 text-sm text-red-600">
+                            Could not save status. Please try again.
+                        </p>
+                    )}
                 </div>
             </article>
         </section>
