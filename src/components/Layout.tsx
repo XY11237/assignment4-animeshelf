@@ -72,7 +72,7 @@ function Layout() {
                             onClick={toggleTheme}
                             className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold"
                         >
-                            {theme === "light" ? "Dark mode" : "Light mode"}
+                            {theme === "light" ? "🌙 Dark" : "☀️ Light"}
                         </button>
 
                         <button
@@ -82,7 +82,7 @@ function Layout() {
                             }
                             className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold"
                         >
-                            {density === "comfortable" ? "Compact" : "Comfortable"}
+                            {density === "comfortable" ? "↕ Compact" : "↔ Comfortable"}
                         </button>
                     </div>
                 </div>
