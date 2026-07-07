@@ -4,18 +4,37 @@ AnimeShelf is a React and TypeScript app for tracking anime, movies, and shows. 
 
 ## Theme
 
-The theme is an anime shelf tracker. The app uses anime, movies, and shows as shelf items, with light/dark mode and compact/comfortable density controls.
+The theme is an anime shelf tracker. The app uses anime, movies, and shows as shelf items. Each item has a title, creator, year, genre, status, rating, and note.
+
+The app supports four shelf statuses:
+
+- Want
+- Active
+- Done
+- Dropped
+
+The UI also includes light/dark theme switching and compact/comfortable density controls.
 
 ## Features
 
 - Browse all shelf items on the home page
 - View item detail pages with React Router
-- Filter items by status: Want, Active, Done, Dropped
+- Filter items by status:
+  - Want
+  - Active
+  - Done
+  - Dropped
 - Search items by title using URL search parameters
-- Update item status, rating, and note with TanStack Query mutations
-- Persist UI preferences with Zustand
-- Switch between light and dark theme
-- Switch between compact and comfortable density
+- Refresh or paste a search URL and keep the same search query
+- Update item status with a TanStack Query mutation
+- Update item rating with a TanStack Query mutation
+- Update item note with a TanStack Query mutation
+- Refetch item data after updates with query invalidation
+- Show loading and error states for query pages
+- Show a not found message for invalid item detail pages
+- Persist UI preferences with Zustand:
+  - Light / dark theme
+  - Compact / comfortable density
 - Uses json-server as a mock backend
 
 ## Tech Stack
@@ -27,6 +46,7 @@ The theme is an anime shelf tracker. The app uses anime, movies, and shows as sh
 - Zustand
 - Tailwind CSS
 - json-server
+- Vite
 
 ## Getting Started
 
@@ -52,7 +72,7 @@ The json-server backend runs at:
 
 ## Resetting Data
 
-During testing, item updates modify db.json.
+During testing, item updates modify `db.json`.
 
 To reset the database back to the seed data:
 
@@ -66,28 +86,50 @@ To check the TypeScript build and production bundle:
 
 ## Screenshots
 
-Add screenshots here before submission if required by the assignment.
+Home page:
+
+![Home page](screenshots/home.png)
+
+Home page in dark mode:
+
+![Home page in dark mode](screenshots/home-dark-mode.png)
+
+Detail page in dark mode:
+
+![Detail page in dark mode](screenshots/detail-dark-mode.png)
+
+Dark mode controls:
+
+![Dark mode controls](screenshots/dark-mode.png)
+
+## Stretch Features
+
+No stretch features were completed for this version. The focus was on completing the required React Router, TanStack Query, Zustand, Tailwind, and json-server features.
 
 ## Project Structure
 
-src/
-  api/
-    items.ts
-  components/
-    ItemCard.tsx
-    Layout.tsx
-    SearchBox.tsx
-  pages/
-    AboutPage.tsx
-    CatalogPage.tsx
-    ItemDetailPage.tsx
-    NotFoundPage.tsx
-    StatusPage.tsx
-  store/
-    useUiStore.ts
-  types/
-    item.ts
+    src/
+      api/
+        items.ts
+      components/
+        ItemCard.tsx
+        Layout.tsx
+        SearchBox.tsx
+      pages/
+        AboutPage.tsx
+        CatalogPage.tsx
+        ItemDetailPage.tsx
+        NotFoundPage.tsx
+        StatusPage.tsx
+      store/
+        useUiStore.ts
+      types/
+        item.ts
 
 ## Notes
 
-This project uses a single API base URL in src/api/items.ts. TanStack Query is used for data fetching and mutations, and successful mutations invalidate the item query cache so the UI stays updated after edits.
+This project uses a single API base URL in `src/api/items.ts`.
+
+TanStack Query is used for data fetching and mutations. Successful mutations invalidate the item query cache so the UI stays updated after edits.
+
+Zustand is used only for UI preferences such as theme and density. Server data stays in TanStack Query instead of being stored in Zustand.
