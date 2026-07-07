@@ -12,6 +12,13 @@ function StatusPage() {
     const theme = useUiStore((state) => state.theme);
     const descriptionClass =
         theme === "dark" ? "text-slate-300" : "text-slate-600";
+    const emptyStateClass =
+        theme === "dark"
+            ? "rounded-2xl bg-slate-900 p-6 text-slate-300 shadow-sm"
+            : "rounded-2xl bg-white p-6 text-slate-600 shadow-sm";
+
+    const eyebrowClass =
+        theme === "dark" ? "text-slate-400" : "text-slate-500";
     const { status } = useParams();
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";
@@ -59,19 +66,20 @@ function StatusPage() {
     const safeItems = items ?? [];
     const normalizedQuery = query.trim().toLowerCase();
 
-    const filteredItems = safeItems.filter((item) => {
-        const matchesStatus = item.status === status;
+    const statusItems = safeItems.filter((item) => item.status === status);
+
+    const filteredItems = statusItems.filter((item) => {
         const matchesSearch =
             normalizedQuery === "" ||
             item.title.toLowerCase().includes(normalizedQuery);
 
-        return matchesStatus && matchesSearch;
+        return matchesSearch;
     });
 
     return (
         <section>
             <div className="mb-6">
-                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                <p className={`text-sm font-semibold uppercase tracking-wide ${eyebrowClass}`}>
                     Filtered list
                 </p>
                 <h2 className="mt-1 text-3xl font-bold capitalize">{status}</h2>
@@ -83,8 +91,12 @@ function StatusPage() {
             <SearchBox />
 
             {filteredItems.length === 0 ? (
-                <p className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">
+                <p className={emptyStateClass}>
                     No items found for this search.
+                </p>
+            ) : filteredItems.length === 0 ? (
+                <p className={emptyStateClass}>
+                    No {status} items match this search. Try a different title.
                 </p>
             ) : (
                 <div className="grid gap-5 md:grid-cols-2">
